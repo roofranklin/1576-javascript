@@ -8,6 +8,8 @@ function gerarBoletim() {
     let nota2 = document.getElementById("nota2").value;
     let nota3 = document.getElementById("nota3").value;
 
+    let frequencia = document.getElementById("frequencia").value;
+
     // Importante converter para number assim garantindo o tipo correto.
     notas.push(Number(nota1));
     notas.push(Number(nota2));
@@ -30,9 +32,15 @@ function gerarBoletim() {
     let corNota = 'black';
     let status = 'Analisado';
 
-    if (mediaFinal >= 6) {
+    if (mediaFinal >= 6 && frequencia >= 70) {
         corNota = 'green';
         status = 'Aprovado'
+    } else if (mediaFinal >= 6 && frequencia < 70) {
+        corNota = 'orange';
+        status = 'Reprovado por falta'
+    } else if (mediaFinal < 6 && mediaFinal >= 5 && frequencia >= 70) {
+        corNota = 'orange';
+        status = 'Em recuperação'
     } else {
         corNota = 'red';
         status = 'Reprovado'
