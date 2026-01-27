@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisor seguro</title>
+</head>
+<body>
+    <h2>Divisor seguro</h2>
+    <input type="number" id="numA" placeholder="Numerador" /> / 
+    <input type="number" id="numB" placeholder="Denominador" />
+    <button onclick="calcular()">Dividir</button>
+
+    <h3 id="resultado"></h3>
+
+</body>
+<script>
+    // Função de Lógica
+    function dividir(a, b) {
+        if(b === 0){
+            throw new Error("Não é possível dividir por zero!");
+        } 
+        return a / b;
+    }
+
+    // Função de Interface
+    function calcular() {
+        const tela = document.getElementById("resultado");
+        const a = Number(document.getElementById("numA").value);
+        const b = Number(document.getElementById("numB").value);
+
+        try {
+            const res = dividir(a, b);
+            tela.style.color = "green";
+            tela.innerText = "Resultado: " + res;
+        } 
+        catch(error) {
+            tela.style.color = "red";
+            tela.innerText = error.message;
+        }
+    }
+</script>
+</html>
