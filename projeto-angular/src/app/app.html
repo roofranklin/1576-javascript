@@ -1,0 +1,20 @@
+<app-cabecalho></app-cabecalho>
+
+<main>
+  <h1>{{ titulo }}</h1>
+
+  <h2>Lista de Produtos</h2>
+  <ul>
+    <ng-container *ngFor="let produto of produtos">
+      <li *ngIf="produto.estoque">
+        <img [src]="produto.url" [alt]="produto.nome">
+        <div>
+          <span>{{ produto.nome }}</span>
+          <span>{{ produto.preco | currency:'BRL' }}</span>
+        </div>
+      </li>
+    </ng-container>
+  </ul>
+</main>
+
+<app-rodape></app-rodape>
